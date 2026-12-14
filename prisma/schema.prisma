@@ -1,0 +1,378 @@
+// Schéma Prisma PostgreSQL — Élégancy Ndiapaly chez Nanette MBENGUE
+// Conforme à la Section 17 du Cahier des Charges (24 entités commerciales & financières)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  code        String   @unique // SUPER_ADMIN | GESTIONNAIRE | VENDEUSE | STOCK | COMPTABLE
+  label       String
+  permissions Json
+  users       User[]
+  createdAt   DateTime @default(now())
+
+  @@map("roles")
+}
+
+model User {
+  id           String      @id @default(cuid())
+  username     String      @unique
+  fullName     String
+  email        String?     @unique
+  phone        String?
+  passwordHash String      // Hash salé scrypt uniquement (jamais en clair)
+  totpSecret   String?
+  totpEnabled  Boolean     @default(false)
+  isActive     Boolean     @default(true)
+  roleId       String
+  role         Role        @relation(fields: [roleId], references: [id])
+  lastLoginAt  DateTime?
+  auditLogs    AuditLog[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@map("users")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String?
+  imageUrl    String?
+  sortOrder   Int       @default(0)
+  isVisible   Boolean   @default(true)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+
+  @@map("categories")
+}
+
+model Product {
+  id            String           @id @default(cuid())
+  sku           String           @unique
+  slug          String           @unique
+  name          String
+  brand         String?
+  description   String
+  categoryId    String
+  category      Category         @relation(fields: [categoryId], references: [id])
+  subCategory   String?
+  purchasePrice Int              // Prix d'achat en FCFA (XOF)
+  salePrice     Int              // Prix de vente en FCFA (XOF)
+  promoPrice    Int?
+  alertThreshold Int             @default(3)
+  status        String           @default("DISPONIBLE") // DISPONIBLE | EPUISE | MASQUE
+  isFeatured    Boolean          @default(false)
+  isNew         Boolean          @default(true)
+  attributes    Json?            // Matière, coupe, contenance, dimensions...
+  variants      ProductVariant[]
+  images        ProductImage[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@map("products")
+}
+
+model ProductVariant {
+  id             String          @id @default(cuid())
+  sku            String          @unique
+  productId      String
+  product        Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size           String?
+  color          String?
+  priceOverride  Int?
+  stock          Int             @default(0)
+  stockMovements StockMovement[]
+  saleItems      SaleItem[]
+  orderItems     OrderItem[]
+  purchaseItems  PurchaseItem[]
+
+  @@map("product_variants")
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  sortOrder Int     @default(0)
+
+  @@map("product_images")
+}
+
+model Customer {
+  id            String           @id @default(cuid())
+  fullName      String
+  phone         String           @unique
+  email         String?
+  address       String?
+  notes         String?
+  loyaltyPoints Int              @default(0)
+  account       CustomerAccount?
+  sales         Sale[]
+  orders        Order[]
+  credits       CustomerCredit[]
+  payments      Payment[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@map("customers")
+}
+
+model CustomerAccount {
+  id             String   @id @default(cuid())
+  customerId     String   @unique
+  customer       Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  totalPurchased Int      @default(0)
+  totalPaid      Int      @default(0)
+  balanceDue     Int      @default(0) // Créance boutique sur la cliente
+  advanceBalance Int      @default(0) // Avance cliente disponible
+  nextDueDate    DateTime?
+  updatedAt      DateTime @updatedAt
+
+  @@map("customer_accounts")
+}
+
+model Supplier {
+  id         String     @id @default(cuid())
+  name       String
+  phone      String
+  address    String?
+  productsNote String?
+  totalDue   Int        @default(0)
+  purchases  Purchase[]
+  createdAt  DateTime   @default(now())
+
+  @@map("suppliers")
+}
+
+model Purchase {
+  id          String         @id @default(cuid())
+  reference   String         @unique
+  supplierId  String
+  supplier    Supplier       @relation(fields: [supplierId], references: [id])
+  totalAmount Int
+  paidAmount  Int            @default(0)
+  items       PurchaseItem[]
+  createdAt   DateTime       @default(now())
+
+  @@map("purchases")
+}
+
+model PurchaseItem {
+  id         String         @id @default(cuid())
+  purchaseId String
+  purchase   Purchase       @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  variantId  String
+  variant    ProductVariant @relation(fields: [variantId], references: [id])
+  quantity   Int
+  unitCost   Int
+
+  @@map("purchase_items")
+}
+
+model StockMovement {
+  id        String         @id @default(cuid())
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+  type      String         // ENTREE | VENTE | RETOUR | ENDOMMAGE | PERTE | INVENTAIRE | TRANSFERT
+  quantity  Int
+  reason    String?
+  actor     String
+  createdAt DateTime       @default(now())
+
+  @@map("stock_movements")
+}
+
+model Sale {
+  id            String     @id @default(cuid())
+  reference     String     @unique
+  customerId    String?
+  customer      Customer?  @relation(fields: [customerId], references: [id])
+  channel       String     @default("POS") // POS | EN_LIGNE | WHATSAPP
+  subtotal      Int
+  discount      Int        @default(0)
+  totalAmount   Int
+  paidAmount    Int        @default(0)
+  balanceDue    Int        @default(0)
+  paymentMethod String     // ESPECES | WAVE | ORANGE_MONEY | VIREMENT | PARTIEL | CREDIT | AVANCE
+  status        String     @default("VALIDEE") // VALIDEE | ANNULEE | RETOURNEE
+  actor         String
+  items         SaleItem[]
+  payments      Payment[]
+  returns       Return[]
+  createdAt     DateTime   @default(now())
+
+  @@map("sales")
+}
+
+model SaleItem {
+  id               String         @id @default(cuid())
+  saleId           String
+  sale             Sale           @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  variantId        String
+  variant          ProductVariant @relation(fields: [variantId], references: [id])
+  productName      String
+  variantLabel     String
+  quantity         Int
+  unitSalePrice    Int
+  unitPurchaseCost Int            // Figé au moment de la vente (Section 17)
+  lineProfit       Int
+
+  @@map("sale_items")
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  reference      String      @unique
+  customerId     String?
+  customer       Customer?   @relation(fields: [customerId], references: [id])
+  customerName   String
+  customerPhone  String
+  deliveryAddress String
+  deliveryMode   String      // LIVRAISON_DAKAR | LIVRAISON_INTERNATIONALE | RETRAIT_BOUTIQUE
+  deliveryFee    Int         @default(0)
+  paymentMethod  String      // WAVE | ORANGE_MONEY | LIVRAISON | BOUTIQUE | PARTIEL | WHATSAPP
+  source         String      @default("SITE_WEB") // SITE_WEB | WHATSAPP
+  promoCode      String?
+  discount       Int         @default(0)
+  totalAmount    Int
+  paidAmount     Int         @default(0)
+  status         String      @default("NOUVELLE")
+  courierName    String?
+  notes          String?
+  items          OrderItem[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id            String         @id @default(cuid())
+  orderId       String
+  order         Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId     String
+  variant       ProductVariant @relation(fields: [variantId], references: [id])
+  productName   String
+  variantLabel  String
+  quantity      Int
+  unitSalePrice Int
+
+  @@map("order_items")
+}
+
+model Payment {
+  id            String    @id @default(cuid())
+  reference     String    @unique
+  customerId    String?
+  customer      Customer? @relation(fields: [customerId], references: [id])
+  saleId        String?
+  sale          Sale?     @relation(fields: [saleId], references: [id])
+  amount        Int
+  method        String
+  kind          String    // VENTE | REGLEMENT_CREANCE | AVANCE | REMBOURSEMENT
+  note          String?
+  actor         String
+  createdAt     DateTime  @default(now())
+
+  @@map("payments")
+}
+
+model CustomerCredit {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+  amount     Int
+  type       String   // DEPOT | UTILISATION | REMBOURSEMENT
+  note       String?
+  createdAt  DateTime @default(now())
+
+  @@map("customer_credits")
+}
+
+model Expense {
+  id            String   @id @default(cuid())
+  label         String
+  category      String   // LOYER | ELECTRICITE | INTERNET | TRANSPORT | LIVRAISON | PUBLICITE | EMBALLAGE | SALAIRES | DIVERS
+  amount        Int
+  paymentMethod String
+  receiptUrl    String?
+  actor         String
+  date          DateTime @default(now())
+
+  @@map("expenses")
+}
+
+model CashRegister {
+  id              String         @id @default(cuid())
+  date            String         @unique // YYYY-MM-DD
+  openingBalance  Int            @default(0)
+  expectedClosing Int            @default(0)
+  actualClosing   Int?
+  variance        Int?
+  status          String         @default("OUVERTE") // OUVERTE | CLOTUREE
+  movements       CashMovement[]
+  createdAt       DateTime       @default(now())
+
+  @@map("cash_registers")
+}
+
+model CashMovement {
+  id         String       @id @default(cuid())
+  registerId String
+  register   CashRegister @relation(fields: [registerId], references: [id], onDelete: Cascade)
+  type       String       // ENTREE | SORTIE
+  amount     Int
+  label      String
+  actor      String
+  createdAt  DateTime     @default(now())
+
+  @@map("cash_movements")
+}
+
+model Return {
+  id        String   @id @default(cuid())
+  saleId    String
+  sale      Sale     @relation(fields: [saleId], references: [id])
+  reason    String
+  amount    Int
+  resolution String  // REMBOURSEMENT | ECHANGE | AVOIR
+  actor     String
+  createdAt DateTime @default(now())
+
+  @@map("returns")
+}
+
+model Promotion {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  label       String
+  discountPct Int
+  minAmount   Int       @default(0)
+  isActive    Boolean   @default(true)
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@map("promotions")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  actor     String
+  action    String
+  details   String
+  createdAt DateTime @default(now())
+
+  @@map("audit_logs")
+}

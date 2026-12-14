@@ -1,0 +1,1318 @@
+# CAHIER DES CHARGES FONCTIONNEL ET TECHNIQUE
+## Conception et développement d'une plateforme e-commerce et de gestion commerciale intelligente pour une boutique de mode féminine
+
+**Version :** 1.0 — Décembre 2026  
+**Horizon de conception :** Standards technologiques et esthétiques 2027  
+**Nature du projet :** Site vitrine, boutique e-commerce, gestion commerciale, gestion de stock, comptabilité opérationnelle et CRM.  
+**Marché cible :** Sénégal et clientèle internationale.  
+**Devise principale :** Franc CFA (XOF).
+
+---
+
+# 1. PRÉSENTATION GÉNÉRALE DU PROJET
+
+## 1.1. Contexte
+
+Le projet consiste à concevoir une plateforme numérique moderne et complète destinée à une boutique spécialisée dans la vente de produits de mode féminine.
+
+La boutique commercialise plusieurs catégories de produits :
+
+- Robes, ensembles et tenues pour femmes.
+- Vêtements traditionnels et modernes.
+- Sacs à main et sacs de sortie.
+- Chaussures et sandales.
+- Parfums et produits de beauté.
+- Bijoux et accessoires de mode.
+- Montres, lunettes et autres articles féminins.
+
+L'objectif est de disposer d'un système numérique réunissant deux environnements complémentaires :
+
+**1. Une boutique en ligne élégante :** destinée aux clientes qui souhaitent découvrir les collections, consulter les prix, visualiser les produits et passer leurs commandes.
+
+**2. Un espace d'administration professionnel :** destiné à la gestionnaire de la boutique pour administrer les produits, les ventes, les stocks, les clientes, les paiements, les dettes, les créances et les performances financières.
+
+Il ne s'agit donc pas simplement de créer un site Internet présentant des vêtements.
+
+Il s'agit de développer un véritable outil de gestion commerciale, capable de remplacer une grande partie des opérations manuelles actuellement réalisées dans les boutiques traditionnelles.
+
+## 1.2. Objectif principal
+
+Développer une plateforme centralisée permettant de gérer intégralement les activités commerciales de la boutique, depuis l'enregistrement d'un nouvel article jusqu'à sa vente, son paiement, la mise à jour automatique du stock et le calcul du bénéfice réalisé.
+
+La plateforme devra permettre à la gestionnaire de connaître à tout moment :
+
+- Le nombre total d'articles disponibles.
+- Les articles vendus.
+- Les articles restants.
+- Les produits presque épuisés.
+- Le montant total des ventes.
+- Les bénéfices réalisés sur chaque produit.
+- Les bénéfices journaliers, hebdomadaires et mensuels.
+- Les clientes qui doivent de l'argent à la boutique.
+- Les clientes qui ont effectué des avances.
+- Les paiements reçus et les paiements en attente.
+- Les produits les plus vendus.
+- Les produits qui se vendent difficilement.
+- La valeur financière du stock disponible.
+
+---
+
+# 2. INSPIRATION DESIGN : UNE BOUTIQUE AUX STANDARDS 2027
+
+L'identité visuelle doit s'inspirer des meilleures plateformes internationales de mode féminine et de luxe.
+
+Les références que je retiens après recherche sont les suivantes.
+
+## 2.1. Références internationales
+
+### A. Jacquemus
+
+
+
+Site : [Jacquemus](https://www.jacquemus.com/?utm_source=chatgpt.com)
+
+Éléments à retenir :
+- Grandes photographies immersives.
+- Présentation éditoriale des collections.
+- Design minimaliste et haut de gamme.
+- Animations élégantes.
+- Mise en scène des produits comme dans un magazine de mode.
+
+### B. The Frankie Shop
+
+
+
+Site : [The Frankie Shop](https://thefrankieshop.com/?utm_source=chatgpt.com)
+
+Éléments à retenir :
+- Navigation simple.
+- Organisation intelligente des catégories.
+- Présentation épurée des produits.
+- Mise en valeur des nouvelles collections.
+- Expérience d'achat particulièrement fluide.
+
+### C. Mytheresa
+
+
+
+Site : [Mytheresa](https://www.mytheresa.com/?utm_source=chatgpt.com)
+
+Éléments à retenir :
+- Présentation professionnelle des vêtements, chaussures et sacs.
+- Filtres avancés.
+- Fiches produits détaillées.
+- Recommandations de produits.
+- Expérience commerciale premium.
+
+### D. Self-Portrait
+
+Site : [Self-Portrait](https://www.self-portrait.com/?utm_source=chatgpt.com)
+
+Éléments à retenir :
+- Photographies de qualité.
+- Navigation intuitive.
+- Présentation des collections.
+- Mise en avant des tailles et des disponibilités.
+- Fiches produits optimisées pour la conversion.
+
+Ces références sont cohérentes avec les tendances observées dans les analyses récentes des boutiques e-commerce de mode. [Shopify](https://www.shopify.com/enterprise/blog/best-online-fashion-sites?utm_source=chatgpt.com)
+
+## 2.2. Direction artistique recommandée
+
+Je recommande une identité visuelle appelée :
+
+**Modern Feminine Luxury — African Fashion Edition.**
+
+L'objectif est de produire une boutique qui donne immédiatement une impression de qualité, de confiance et de sophistication.
+
+Palette recommandée :
+
+| Élément | Couleur |
+|---|---|
+| Fond principal | Blanc ivoire |
+| Fond secondaire | Beige champagne |
+| Couleur principale | Noir profond |
+| Couleur secondaire | Rose poudré |
+| Couleur premium | Doré champagne |
+| Texte | Gris anthracite |
+
+Typographies :
+- Titres : Cormorant Garamond ou Playfair Display.
+- Textes : Inter ou Manrope.
+- Prix et données : Inter.
+
+Principes graphiques :
+- Grandes images professionnelles.
+- Espaces blancs généreux.
+- Cartes produits élégantes.
+- Animations discrètes.
+- Transitions fluides.
+- Boutons arrondis avec modération.
+- Icônes minimalistes.
+- Design responsive.
+
+**Exigence :** le site doit être conçu prioritairement pour les smartphones, sans sacrifier l'expérience ordinateur et tablette.
+
+---
+
+# 3. ARCHITECTURE GÉNÉRALE DE LA PLATEFORME
+
+La solution sera organisée autour de deux espaces principaux.
+
+| Espace | Fonction |
+|---|---|
+| Site public | Présentation et commercialisation des produits |
+| Administration | Gestion intégrale de la boutique |
+
+Architecture fonctionnelle :
+
+```text
+                 PLATEFORME E-COMMERCE
+                         |
+          +--------------+--------------+
+          |                             |
+     SITE PUBLIC                  ADMINISTRATION
+          |                             |
+     Accueil                         Dashboard
+     Collections                     Produits
+     Catégories                      Stocks
+     Fiches produits                 Ventes
+     Recherche                       Clientes
+     Panier                          Dettes / Créances
+     Commandes                       Paiements
+     Compte client                   Dépenses
+     Livraison                       Fournisseurs
+     Contact                         Rapports
+                                     Paramètres
+          |                             |
+          +--------------+--------------+
+                         |
+                  BASE DE DONNÉES
+                         |
+                MOTEUR COMMERCIAL
+                         |
+          +--------------+--------------+
+          |              |              |
+       Stocks         Finance       Statistiques
+```
+
+Les deux espaces devront communiquer en temps réel.
+
+Lorsqu'un produit est ajouté dans l'administration, il doit automatiquement apparaître sur le site public après publication.
+
+Lorsqu'une vente est enregistrée, le stock doit être actualisé automatiquement.
+
+---
+
+# 4. MODULE 1 : SITE VITRINE ET BOUTIQUE EN LIGNE
+
+## 4.1. Page d'accueil
+
+La page d'accueil devra être visuellement exceptionnelle.
+
+Elle comprendra :
+
+**A. Barre supérieure**
+- Message promotionnel.
+- Livraison disponible.
+- Informations sur les nouveautés.
+- Éventuellement les coordonnées WhatsApp.
+
+**B. Navigation principale**
+- Logo de la boutique.
+- Accueil.
+- Nouveautés.
+- Vêtements.
+- Sacs.
+- Chaussures.
+- Parfums.
+- Accessoires.
+- Promotions.
+- Contact.
+
+Icônes :
+- Recherche.
+- Compte client.
+- Favoris.
+- Panier.
+
+**C. Bannière principale (Hero Section)**
+
+Une grande photographie professionnelle mettant en scène une femme portant une tenue de la boutique.
+
+Avec un message commercial :
+
+« L'élégance commence avec vous. »
+
+Boutons :
+- Découvrir la collection.
+- Acheter maintenant.
+
+**D. Sections commerciales**
+
+1. Nouveautés.
+2. Meilleures ventes.
+3. Collections exclusives.
+4. Vêtements.
+5. Sacs et chaussures.
+6. Parfums et accessoires.
+7. Promotions.
+8. Produits recommandés.
+
+Les produits seront chargés automatiquement depuis l'administration.
+
+## 4.2. Gestion des catégories
+
+Les catégories seront administrables.
+
+Catégories initiales :
+
+| Catégorie | Sous-catégories |
+|---|---|
+| Vêtements | Robes, ensembles, jupes, pantalons, chemises |
+| Sacs | Sacs à main, sacs à dos, pochettes |
+| Chaussures | Escarpins, sandales, baskets, talons |
+| Parfums | Parfums, eaux de toilette, brumes |
+| Accessoires | Bijoux, montres, lunettes, ceintures |
+
+La gestionnaire pourra :
+- Créer une catégorie.
+- Modifier une catégorie.
+- Ajouter une image.
+- Définir son ordre d'affichage.
+- Masquer une catégorie.
+- Supprimer une catégorie si aucun produit ne dépend d'elle.
+
+## 4.3. Catalogue des produits
+
+Chaque produit devra avoir une fiche détaillée.
+
+Informations obligatoires :
+
+| Champ | Description |
+|---|---|
+| Référence | Code unique du produit |
+| Nom | Nom commercial |
+| Catégorie | Catégorie du produit |
+| Description | Description détaillée |
+| Prix d'achat | Coût d'acquisition |
+| Prix de vente | Prix proposé aux clientes |
+| Prix promotionnel | Prix réduit éventuel |
+| Marque | Marque du produit |
+| Photos | Une ou plusieurs photographies |
+| Couleur | Couleur disponible |
+| Taille | Tailles disponibles |
+| Quantité | Stock disponible |
+| Statut | Disponible, épuisé, masqué |
+| Date d'ajout | Date d'enregistrement |
+
+Les caractéristiques seront adaptées à chaque catégorie.
+
+Exemples :
+
+**Vêtements :**
+- Taille : S, M, L, XL, XXL.
+- Couleur.
+- Matière.
+- Coupe.
+- Occasion.
+
+**Chaussures :**
+- Pointure.
+- Couleur.
+- Matière.
+- Type de chaussure.
+
+**Parfums :**
+- Marque.
+- Contenance.
+- Type de parfum.
+- Famille olfactive.
+- Genre.
+
+**Sacs :**
+- Matière.
+- Dimensions.
+- Couleur.
+- Type de fermeture.
+
+## 4.4. Fiche produit publique
+
+Chaque produit devra disposer de sa propre page.
+
+Elle comprendra :
+- Galerie photographique.
+- Zoom sur les images.
+- Nom du produit.
+- Prix.
+- Ancien prix en cas de promotion.
+- Description.
+- Caractéristiques.
+- Tailles disponibles.
+- Couleurs disponibles.
+- Disponibilité en stock.
+- Quantité sélectionnable.
+- Bouton Ajouter au panier.
+- Bouton Commander sur WhatsApp.
+- Produits similaires.
+
+Une rupture de stock devra être automatiquement signalée.
+
+## 4.5. Recherche et filtres
+
+Les clientes devront pouvoir rechercher les produits par :
+
+- Nom.
+- Catégorie.
+- Marque.
+- Prix minimum et maximum.
+- Taille.
+- Couleur.
+- Disponibilité.
+- Promotions.
+
+Un système de tri permettra d'afficher :
+- Les nouveautés.
+- Les prix croissants.
+- Les prix décroissants.
+- Les meilleures ventes.
+- Les produits populaires.
+
+## 4.6. Panier et commandes
+
+Le panier devra permettre :
+- L'ajout de plusieurs produits.
+- La modification des quantités.
+- La suppression d'un produit.
+- Le calcul automatique du total.
+- Le calcul des frais de livraison.
+- L'application éventuelle d'un code promotionnel.
+
+Le processus de commande comprendra :
+
+1. Identification de la cliente.
+2. Renseignement du numéro de téléphone.
+3. Adresse de livraison.
+4. Choix du mode de livraison.
+5. Choix du mode de paiement.
+6. Confirmation de la commande.
+
+Modes de paiement à prévoir :
+- Wave.
+- Orange Money.
+- Paiement à la livraison.
+- Paiement en espèces à la boutique.
+- Paiement partiel selon les règles commerciales.
+
+L'intégration des paiements mobiles devra passer par des prestataires compatibles avec les activités de la boutique.
+
+---
+
+# 5. MODULE 2 : ADMINISTRATION PROFESSIONNELLE
+
+C'est le cœur du système.
+
+L'administration ne doit pas être une simple page permettant de modifier des produits.
+
+Elle doit constituer un véritable logiciel de gestion commerciale.
+
+## 5.1. Tableau de bord général
+
+À chaque connexion, la gestionnaire doit accéder à une interface présentant immédiatement la situation de la boutique.
+
+### Indicateurs principaux
+
+| Indicateur | Information |
+|---|---|
+| Chiffre d'affaires | Total des ventes |
+| Bénéfice net commercial | Résultat après coûts et charges enregistrés |
+| Nombre de ventes | Nombre de transactions |
+| Produits en stock | Quantité totale disponible |
+| Produits vendus | Quantité écoulée |
+| Valeur du stock | Valeur au coût d'achat |
+| Créances clients | Montant restant dû par les clientes |
+| Avances clientes | Montant reçu avant livraison ou consommation |
+| Dépenses | Total des dépenses enregistrées |
+| Commandes en attente | Commandes non finalisées |
+
+### Graphiques
+
+Le tableau de bord devra afficher :
+
+1. Évolution des ventes sur les 7 derniers jours.
+2. Évolution du chiffre d'affaires mensuel.
+3. Bénéfices par mois.
+4. Répartition des ventes par catégorie.
+5. Produits les plus vendus.
+6. Produits les moins vendus.
+7. État général du stock.
+
+### Exemple de présentation
+
+```text
+-------------------------------------------------
+           TABLEAU DE BORD - BOUTIQUE
+-------------------------------------------------
+
+Chiffre d'affaires       2 450 000 FCFA
+Bénéfice commercial        850 000 FCFA
+Ventes enregistrées              125
+Articles disponibles              342
+Articles vendus                   187
+Créances clientes          175 000 FCFA
+Dépenses                    120 000 FCFA
+
+-------------------------------------------------
+GRAPHIQUE DES VENTES
+[ Evolution journalière et mensuelle ]
+
+-------------------------------------------------
+PRODUITS LES PLUS VENDUS
+1. Robe élégante       25 ventes
+2. Sac à main          18 ventes
+3. Parfum              15 ventes
+
+-------------------------------------------------
+ALERTES DE STOCK
+3 produits presque épuisés
+2 produits épuisés
+-------------------------------------------------
+```
+
+Les données devront être actualisées automatiquement après chaque opération commerciale.
+
+---
+
+# 6. MODULE 3 : GESTION INTELLIGENTE DES PRODUITS ET DES STOCKS
+
+Ce module devra assurer le suivi précis de tous les articles.
+
+## 6.1. Enregistrement des produits
+
+La gestionnaire disposera d'un formulaire permettant d'ajouter un article.
+
+Elle pourra :
+- Saisir le nom.
+- Choisir la catégorie.
+- Ajouter une description.
+- Saisir le prix d'achat.
+- Saisir le prix de vente.
+- Ajouter plusieurs photos.
+- Définir les caractéristiques.
+- Indiquer les quantités disponibles.
+- Définir un seuil d'alerte.
+- Publier immédiatement le produit sur le site.
+
+L'ajout d'un article devra être rapide et simple.
+
+## 6.2. Gestion des variantes
+
+Le système devra gérer les variantes d'un même produit.
+
+Exemple :
+
+Produit : Robe élégante.
+
+| Variante | Stock |
+|---|---:|
+| Taille S - Noir | 5 |
+| Taille M - Noir | 8 |
+| Taille L - Noir | 4 |
+| Taille M - Rouge | 6 |
+
+Chaque variante devra avoir :
+- Une référence propre.
+- Un stock indépendant.
+- Une couleur.
+- Une taille.
+- Un prix éventuellement différent.
+
+C'est une fonctionnalité indispensable pour une boutique de vêtements féminins.
+
+## 6.3. Mouvements de stock
+
+Toutes les opérations devront être enregistrées :
+
+- Entrée de marchandises.
+- Vente.
+- Retour cliente.
+- Produit endommagé.
+- Perte.
+- Correction d'inventaire.
+- Transfert entre magasins, si plusieurs points de vente existent.
+
+Chaque mouvement devra comporter :
+- Le produit.
+- La quantité.
+- La date.
+- Le type d'opération.
+- L'utilisateur responsable.
+- Une justification éventuelle.
+
+Aucune modification importante du stock ne devra être invisible dans l'historique.
+
+## 6.4. Alertes automatiques
+
+Exemple :
+
+| Produit | Stock | Seuil | État |
+|---|---:|---:|---|
+| Robe noire | 2 | 5 | Alerte |
+| Sac beige | 0 | 3 | Épuisé |
+| Parfum X | 15 | 5 | Disponible |
+
+La gestionnaire devra recevoir des alertes dans son tableau de bord.
+
+Les produits épuisés ne devront plus être commandables, sauf si la gestionnaire autorise explicitement les précommandes.
+
+---
+
+# 7. MODULE 4 : CALCUL DES BÉNÉFICES PAR PRODUIT
+
+C'est l'une des fonctionnalités les plus importantes du projet.
+
+La plateforme devra connaître la rentabilité de chaque article.
+
+## 7.1. Calcul automatique
+
+Pour chaque produit :
+
+**Marge commerciale unitaire = Prix de vente HT ou TTC selon le régime applicable − Coût d'achat unitaire.**
+
+Dans une boutique ne collectant pas la TVA, le calcul opérationnel sera généralement :
+
+Bénéfice brut unitaire = Prix de vente − Prix d'achat.
+
+Exemple :
+
+| Informations | Montant |
+|---|---:|
+| Prix d'achat d'une robe | 8 000 FCFA |
+| Prix de vente | 15 000 FCFA |
+| Bénéfice brut unitaire | 7 000 FCFA |
+| Quantité vendue | 10 |
+| Bénéfice brut total | 70 000 FCFA |
+
+Le système devra calculer automatiquement :
+
+- Le coût d'achat.
+- Le prix de vente.
+- La marge unitaire.
+- Le taux de marge.
+- Le nombre d'articles vendus.
+- Le bénéfice total généré.
+
+## 7.2. Rentabilité globale
+
+La gestionnaire pourra consulter :
+
+- Le bénéfice par article.
+- Le bénéfice par catégorie.
+- Le bénéfice par période.
+- Les produits les plus rentables.
+- Les produits les moins rentables.
+
+Il faudra distinguer clairement :
+
+**Chiffre d'affaires :** montant des ventes.
+
+**Bénéfice brut :** chiffre d'affaires diminué du coût d'achat des marchandises vendues.
+
+**Résultat opérationnel :** bénéfice brut diminué des dépenses opérationnelles enregistrées.
+
+Les calculs devront tenir compte des remises, retours, remboursements et coûts supplémentaires affectés aux produits.
+
+---
+
+# 8. MODULE 5 : GESTION DES CLIENTES ET DE LEURS COMPTES
+
+La plateforme devra intégrer un véritable fichier clientèle.
+
+## 8.1. Création des clientes
+
+Chaque cliente devra disposer d'une fiche individuelle.
+
+Informations :
+
+- Nom et prénom.
+- Téléphone.
+- Adresse.
+- Email facultatif.
+- Date d'inscription.
+- Historique des achats.
+- Total des achats.
+- Total payé.
+- Montant restant dû.
+- Avances disponibles.
+- Observations.
+
+Le numéro de téléphone devra servir à faciliter la recherche et éviter les doublons.
+
+## 8.2. Historique des achats
+
+Lorsqu'une gestionnaire consulte une cliente, elle doit pouvoir visualiser :
+
+- Toutes ses commandes.
+- Tous ses achats.
+- Les produits achetés.
+- Les dates des transactions.
+- Les montants.
+- Les paiements effectués.
+- Les éventuels impayés.
+
+## 8.3. Gestion des dettes et créances clientes
+
+Cette fonctionnalité devra être particulièrement développée.
+
+La boutique pourra autoriser certaines clientes à acheter des produits sans payer immédiatement la totalité.
+
+Exemple :
+
+Une cliente achète :
+- Une robe : 25 000 FCFA.
+- Un sac : 20 000 FCFA.
+- Une paire de chaussures : 15 000 FCFA.
+
+Total : 60 000 FCFA.
+
+Elle paie immédiatement 30 000 FCFA.
+
+La plateforme doit enregistrer :
+
+| Opération | Montant |
+|---|---:|
+| Total des achats | 60 000 FCFA |
+| Paiement initial | 30 000 FCFA |
+| Reste à payer | 30 000 FCFA |
+
+Les 30 000 FCFA constituent une créance de la boutique sur cette cliente.
+
+La fiche cliente devra présenter :
+
+- Montant total des achats.
+- Montant total payé.
+- Solde restant dû.
+- Historique des remboursements.
+- Date des prochains paiements prévus.
+- Retards de paiement.
+
+La gestionnaire pourra enregistrer un paiement partiel.
+
+Chaque paiement diminuera automatiquement le solde dû.
+
+### Gestion des avances
+
+La plateforme devra également gérer les clientes qui versent de l'argent avant de récupérer leurs articles.
+
+Exemple :
+
+Une cliente dépose 50 000 FCFA pour une future commande.
+
+Le système doit enregistrer cette somme comme une avance cliente et non comme une vente définitivement réalisée.
+
+L'avance devra pouvoir être utilisée pour régler une commande ultérieure ou remboursée.
+
+### Documents
+
+Le système devra générer :
+- Reçu de paiement.
+- Relevé de compte cliente.
+- Situation des créances.
+- Historique des règlements.
+- État des retards.
+
+---
+
+# 9. MODULE 6 : GESTION DES VENTES ET DE LA CAISSE
+
+La gestionnaire doit pouvoir enregistrer une vente directement depuis l'administration.
+
+Cette fonctionnalité est essentielle pour les ventes effectuées physiquement dans la boutique.
+
+## 9.1. Point de vente numérique (POS)
+
+Créer une interface dédiée appelée :
+
+**Point de vente — Nouvelle transaction.**
+
+Elle permettra de :
+
+1. Rechercher un produit.
+2. Sélectionner sa variante.
+3. Définir la quantité.
+4. Ajouter plusieurs produits.
+5. Sélectionner une cliente.
+6. Appliquer une remise autorisée.
+7. Choisir le moyen de paiement.
+8. Enregistrer la vente.
+9. Générer un reçu.
+
+Moyens de paiement :
+- Espèces.
+- Wave.
+- Orange Money.
+- Virement bancaire.
+- Paiement partiel.
+- Crédit cliente.
+
+## 9.2. Gestion de caisse
+
+La plateforme devra intégrer :
+
+- Ouverture de caisse.
+- Solde initial.
+- Entrées d'argent.
+- Sorties d'argent.
+- Ventes en espèces.
+- Paiements des créances.
+- Remboursements.
+- Clôture de caisse.
+- Écart entre solde théorique et solde réel.
+
+La gestionnaire devra pouvoir consulter le bilan de chaque journée.
+
+## 9.3. Annulation et retour
+
+Les ventes ne devront pas être supprimées directement.
+
+Le système devra prévoir :
+- Annulation motivée.
+- Retour d'article.
+- Échange.
+- Remboursement.
+- Avoir client.
+
+Toute opération devra être tracée.
+
+---
+
+# 10. MODULE 7 : GESTION DES COMMANDES EN LIGNE
+
+Les commandes effectuées sur le site devront apparaître dans l'administration.
+
+Statuts :
+
+1. Nouvelle commande.
+2. En attente de confirmation.
+3. Confirmée.
+4. En préparation.
+5. Prête à être livrée.
+6. En livraison.
+7. Livrée.
+8. Annulée.
+9. Retournée.
+
+La gestionnaire pourra :
+- Consulter les commandes.
+- Contacter la cliente.
+- Confirmer une commande.
+- Modifier son statut.
+- Affecter un livreur.
+- Enregistrer le paiement.
+- Imprimer un bon de commande.
+- Générer une facture ou un reçu.
+
+Une commande en attente ne devra pas être considérée automatiquement comme une vente encaissée.
+
+La réservation temporaire du stock devra être paramétrable afin d'éviter les doubles ventes.
+
+---
+
+# 11. MODULE 8 : GESTION DES DÉPENSES ET DES FOURNISSEURS
+
+Un logiciel de gestion commerciale sérieux doit aussi permettre de suivre les dépenses.
+
+## 11.1. Gestion des dépenses
+
+Exemples :
+
+- Loyer.
+- Électricité.
+- Internet.
+- Transport.
+- Livraison.
+- Publicité.
+- Emballage.
+- Salaires.
+- Divers.
+
+Chaque dépense devra comporter :
+- Libellé.
+- Catégorie.
+- Montant.
+- Date.
+- Moyen de paiement.
+- Justificatif photographique ou PDF.
+- Utilisateur responsable.
+
+## 11.2. Gestion des fournisseurs
+
+La plateforme devra enregistrer :
+
+- Nom du fournisseur.
+- Téléphone.
+- Adresse.
+- Produits fournis.
+- Historique des achats.
+- Montant des commandes.
+- Montant payé.
+- Solde restant dû.
+
+Le système pourra ainsi suivre les dettes de la boutique envers ses fournisseurs.
+
+---
+
+# 12. MODULE 9 : RAPPORTS ET STATISTIQUES
+
+La gestionnaire devra disposer d'un centre de rapports permettant d'analyser les performances de la boutique.
+
+Rapports à prévoir :
+
+| Rapport | Informations |
+|---|---|
+| Rapport journalier | Ventes et paiements du jour |
+| Rapport hebdomadaire | Évolution des ventes |
+| Rapport mensuel | Chiffre d'affaires et bénéfices |
+| Rapport produits | Articles vendus et stocks |
+| Rapport rentabilité | Bénéfices par produit |
+| Rapport clientes | Achats et créances |
+| Rapport dépenses | Charges enregistrées |
+| Rapport caisse | Entrées et sorties |
+| Rapport fournisseurs | Dettes et règlements |
+| Rapport inventaire | Stock réel et valeur financière |
+
+Les rapports devront être exportables en :
+
+- PDF.
+- Excel.
+- CSV.
+
+La gestionnaire pourra sélectionner une période personnalisée.
+
+---
+
+# 13. MODULE 10 : GESTION DES UTILISATEURS ET DES AUTORISATIONS
+
+L'administration devra permettre plusieurs niveaux d'accès.
+
+| Profil | Autorisations |
+|---|---|
+| Super administrateur | Accès total |
+| Gestionnaire | Gestion commerciale |
+| Vendeuse | Ventes et clientes |
+| Gestionnaire de stock | Produits et inventaire |
+| Comptable | Finance et rapports |
+
+Chaque utilisateur disposera de son propre compte.
+
+Fonctionnalités :
+- Connexion sécurisée.
+- Modification du mot de passe.
+- Réinitialisation du mot de passe.
+- Gestion des permissions.
+- Historique des connexions.
+- Journal des opérations.
+
+Les opérations sensibles devront être traçables.
+
+Exemple : une vendeuse ne pourra pas modifier le prix d'achat d'un article ou supprimer une dette sans autorisation.
+
+---
+
+# 14. MODULE 11 : MARKETING ET FIDÉLISATION
+
+La plateforme devra intégrer des fonctionnalités commerciales destinées à développer la clientèle.
+
+### Promotions
+- Réduction sur un produit.
+- Réduction sur une catégorie.
+- Promotions temporaires.
+- Codes promotionnels.
+- Offres spéciales.
+
+### Fidélisation
+
+Un programme de fidélité pourra être intégré.
+
+Exemple :
+
+Chaque achat génère des points.
+
+Les clientes pourront bénéficier de réductions selon leur historique d'achat.
+
+### Communication
+
+Intégrations envisageables :
+- WhatsApp Business.
+- Notifications par email.
+- SMS.
+- Messages de confirmation de commande.
+- Notifications de disponibilité d'un produit.
+
+La boutique pourra également présenter ses réseaux sociaux et faciliter le partage des produits.
+
+---
+
+# 15. MODULE 12 : FONCTIONNALITÉS INTELLIGENTES ET AUTOMATISATION
+
+Pour atteindre un niveau technologique supérieur aux boutiques classiques, plusieurs fonctionnalités intelligentes sont recommandées.
+
+### 15.1. Suggestions de réapprovisionnement
+
+Le système analysera les ventes et les stocks.
+
+Exemple :
+
+« Le sac beige se vend en moyenne à 4 exemplaires par semaine. Le stock actuel est de 3 unités. Un réapprovisionnement est recommandé. »
+
+### 15.2. Analyse des performances
+
+Le système pourra identifier :
+- Les catégories les plus rentables.
+- Les articles qui se vendent rapidement.
+- Les produits qui stagnent.
+- Les périodes de forte activité.
+- Les clientes les plus actives.
+
+### 15.3. Recommandations commerciales
+
+Exemple :
+
+« Les clientes qui achètent des robes de soirée achètent également fréquemment des pochettes et des chaussures à talons. »
+
+Cette analyse permettra de créer des offres groupées.
+
+### 15.4. Assistant intelligent de gestion
+
+Une évolution pourra intégrer un assistant IA permettant à la gestionnaire de poser des questions en langage naturel.
+
+Exemples :
+
+- Combien avons-nous vendu aujourd'hui ?
+- Quel est notre bénéfice ce mois-ci ?
+- Quelles clientes doivent encore de l'argent ?
+- Quels sont les cinq produits les plus rentables ?
+- Quels produits devons-nous commander ?
+- Quelle est la valeur actuelle de notre stock ?
+
+L'assistant devra répondre exclusivement à partir des données autorisées de la boutique.
+
+---
+
+# 16. ARCHITECTURE TECHNIQUE RECOMMANDÉE
+
+Pour obtenir une plateforme performante, évolutive et professionnelle, je recommande une architecture moderne.
+
+| Composant | Technologie recommandée |
+|---|---|
+| Frontend public | Next.js |
+| Administration | Next.js |
+| Langage | TypeScript |
+| Interface | Tailwind CSS |
+| Bibliothèque UI | shadcn/ui |
+| Backend | NestJS |
+| Base de données | PostgreSQL |
+| ORM | Prisma |
+| Authentification | Auth.js ou système JWT sécurisé |
+| Stockage des images | Cloudinary ou stockage S3 compatible |
+| Graphiques | Recharts |
+| Génération PDF | Bibliothèque PDF adaptée |
+| Paiement | API Wave / Orange Money selon disponibilité |
+| Notifications | WhatsApp Business API / SMS |
+| Hébergement | VPS professionnel |
+| Sauvegardes | Sauvegardes automatiques externalisées |
+
+### Architecture logique
+
+```text
+CLIENTS
+   |
+   v
+SITE E-COMMERCE NEXT.JS
+   |
+   v
+API BACKEND NESTJS
+   |
+   +-------------------+
+   |                   |
+   v                   v
+POSTGRESQL          STOCKAGE IMAGES
+   |
+   +-----------------------------+
+   |             |               |
+   v             v               v
+VENTES         STOCKS          FINANCES
+   |             |               |
+   +-------------+---------------+
+                 |
+                 v
+        TABLEAU DE BORD
+                 |
+                 v
+        RAPPORTS ET ANALYSES
+```
+
+L'architecture devra permettre une évolution vers plusieurs boutiques physiques, plusieurs gestionnaires et plusieurs points de vente sans devoir reconstruire toute la plateforme.
+
+---
+
+# 17. MODÈLE DE DONNÉES
+
+La base de données devra être structurée autour des principales entités suivantes :
+
+| Table | Fonction |
+|---|---|
+| users | Utilisateurs |
+| roles | Rôles et permissions |
+| customers | Clientes |
+| customer_accounts | Comptes clientes |
+| products | Produits |
+| categories | Catégories |
+| product_variants | Tailles et couleurs |
+| product_images | Photos |
+| suppliers | Fournisseurs |
+| purchases | Approvisionnements |
+| purchase_items | Détails des achats |
+| stock_movements | Mouvements de stock |
+| sales | Ventes |
+| sale_items | Détails des ventes |
+| orders | Commandes en ligne |
+| order_items | Articles commandés |
+| payments | Paiements |
+| customer_credits | Avances clientes |
+| expenses | Dépenses |
+| cash_registers | Caisses |
+| cash_movements | Mouvements de caisse |
+| returns | Retours |
+| promotions | Promotions |
+| audit_logs | Historique des opérations |
+
+Les relations devront garantir la cohérence des données commerciales et financières.
+
+En particulier, chaque vente devra conserver le coût d'achat du produit au moment de la transaction. Une modification ultérieure du prix d'achat ne devra pas modifier rétroactivement les bénéfices historiques.
+
+---
+
+# 18. EXIGENCES DE SÉCURITÉ
+
+La plateforme devra respecter les bonnes pratiques de sécurité.
+
+Exigences :
+
+- Connexion HTTPS.
+- Mots de passe correctement hachés.
+- Protection contre les injections SQL.
+- Protection contre les attaques XSS et CSRF.
+- Gestion des permissions.
+- Journalisation des actions sensibles.
+- Sauvegardes automatiques.
+- Protection des données personnelles.
+- Limitation des tentatives de connexion.
+- Gestion sécurisée des sessions.
+- Procédure de restauration des données.
+
+La gestion des informations personnelles devra tenir compte de la réglementation sénégalaise relative à la protection des données personnelles et des exigences de la Commission de Protection des Données Personnelles (CDP).
+
+---
+
+# 19. EXPÉRIENCE UTILISATEUR ET EXIGENCES DE QUALITÉ
+
+La plateforme devra répondre aux exigences suivantes :
+
+**Performance**
+- Chargement rapide des pages.
+- Optimisation automatique des photographies.
+- Chargement progressif des images.
+- Mise en cache intelligente.
+- Pagination des produits.
+
+**Compatibilité**
+- Smartphones Android.
+- iPhone.
+- Tablettes.
+- Ordinateurs.
+
+**Référencement**
+- URLs propres.
+- Balises SEO.
+- Descriptions optimisées.
+- Sitemap XML.
+- Données structurées pour les produits.
+- Intégration Google Analytics et Search Console.
+
+**Accessibilité**
+- Contrastes lisibles.
+- Navigation intuitive.
+- Boutons suffisamment grands sur mobile.
+- Formulaires simples.
+
+Une version PWA pourra permettre l'installation de la boutique sur les smartphones sans passer obligatoirement par les magasins d'applications.
+
+---
+
+# 20. EXEMPLE DE SCÉNARIO DE FONCTIONNEMENT COMPLET
+
+Ce scénario permet de vérifier que tous les modules fonctionnent ensemble.
+
+### Étape 1 : Réception des marchandises
+
+La gestionnaire reçoit 20 robes.
+
+Elle enregistre :
+- Nom : Robe élégante.
+- Prix d'achat : 8 000 FCFA.
+- Prix de vente : 15 000 FCFA.
+- Quantité : 20.
+- Photos : 4 photographies.
+- Tailles : S, M, L.
+
+Le stock passe automatiquement à 20 unités.
+
+Le produit est publié sur le site Internet.
+
+### Étape 2 : Achat par une cliente
+
+Une cliente commande une robe à 15 000 FCFA.
+
+La commande apparaît dans l'administration.
+
+La gestionnaire confirme la commande.
+
+Le stock est actualisé conformément à la politique de réservation et de validation.
+
+### Étape 3 : Paiement partiel
+
+La cliente verse 10 000 FCFA.
+
+Le système enregistre :
+- Vente : 15 000 FCFA.
+- Paiement : 10 000 FCFA.
+- Reste à payer : 5 000 FCFA.
+
+La créance cliente est automatiquement mise à jour.
+
+### Étape 4 : Règlement
+
+La cliente verse les 5 000 FCFA restants.
+
+Le compte cliente est soldé.
+
+Un reçu de paiement est généré.
+
+### Étape 5 : Calcul de rentabilité
+
+Le système calcule :
+
+| Indicateur | Montant |
+|---|---:|
+| Prix d'achat | 8 000 FCFA |
+| Prix de vente | 15 000 FCFA |
+| Bénéfice brut | 7 000 FCFA |
+| Quantité vendue | 1 |
+| Quantité restante | 19 |
+
+Le bénéfice de 7 000 FCFA est intégré aux statistiques commerciales.
+
+Toutes ces opérations doivent être automatiques.
+
+---
+
+# 21. LIVRABLES ATTENDUS
+
+Le prestataire ou l'équipe de développement devra fournir :
+
+1. Le site e-commerce complet.
+2. L'interface d'administration.
+3. Le tableau de bord commercial.
+4. Le système de gestion des produits.
+5. Le système de gestion des stocks.
+6. Le système de gestion des clientes.
+7. Le module de dettes et créances.
+8. Le module de ventes et de caisse.
+9. Le système de commandes en ligne.
+10. Le module de gestion des dépenses.
+11. Le système de calcul des bénéfices.
+12. Les rapports statistiques.
+13. Le système de gestion des utilisateurs.
+14. Les intégrations de paiement retenues.
+15. La documentation technique.
+16. La documentation utilisateur.
+17. Le code source.
+18. La base de données.
+19. Le déploiement sur le serveur.
+20. La formation de la gestionnaire.
+
+---
+
+# 22. PHASAGE DU DÉVELOPPEMENT
+
+Le développement sera organisé en six phases.
+
+| Phase | Travaux | Priorité |
+|---|---|---|
+| 1 | Design UI/UX et identité visuelle | Essentielle |
+| 2 | Site vitrine et catalogue e-commerce | Essentielle |
+| 3 | Administration, produits et stocks | Essentielle |
+| 4 | Ventes, clientes, dettes et créances | Essentielle |
+| 5 | Finance, caisse et statistiques | Essentielle |
+| 6 | IA, automatisations et fidélisation | Évolution |
+
+### Critères de validation
+
+La plateforme ne pourra être considérée comme terminée que si les tests démontrent notamment que :
+
+- Un produit ajouté dans l'administration apparaît correctement sur le site.
+- Une vente diminue le stock de la bonne variante.
+- Une vente à crédit génère une créance correcte.
+- Un règlement partiel actualise le solde.
+- Les bénéfices sont correctement calculés.
+- Les retours et annulations rétablissent correctement les stocks et ajustent les comptes.
+- Les rapports correspondent aux transactions enregistrées.
+- Les accès utilisateurs respectent les permissions.
+- Les données restent cohérentes après plusieurs opérations simultanées.
+
+---
+
+# 23. VISION FINALE DU PROJET
+
+La plateforme doit aller au-delà d'une simple boutique en ligne.
+
+Elle doit devenir un véritable **système de gestion et de pilotage commercial pour une boutique de mode féminine**.
+
+La gestionnaire doit pouvoir travailler quotidiennement depuis une seule interface.
+
+Elle ouvre son administration et connaît immédiatement :
+
+- Ce qu'elle possède.
+- Ce qu'elle a vendu.
+- Ce qu'elle a gagné.
+- Ce qu'elle doit payer.
+- Ce que ses clientes lui doivent.
+- Ce qu'elle doit recommander.
+- Quels produits fonctionnent le mieux.
+- Quelles catégories génèrent le plus de revenus.
+
+Du côté des clientes, l'expérience doit être comparable à celle d'une grande enseigne internationale de mode : élégante, intuitive, rapide et agréable.
+
+**Positionnement final :**
+
+Une boutique e-commerce premium associée à un ERP commercial spécialisé dans la mode féminine.
+
+Le système devra réunir trois dimensions :
+
+1. **E-commerce :** vendre les vêtements, sacs, chaussures, parfums et accessoires.
+2. **ERP commercial :** administrer les stocks, les ventes, les clientes, les créances, les dépenses et les bénéfices.
+3. **Business Intelligence :** analyser les performances et aider la gestionnaire à prendre de meilleures décisions commerciales.
+
+---
+
+## 24. RÉFÉRENCES DOCUMENTAIRES POUR LA CONCEPTION
+
+Quelques ressources de référence pour l'équipe technique et graphique :
+
+- [Shopify — Best Fashion Ecommerce Sites to Model in 2026](https://www.shopify.com/enterprise/blog/best-online-fashion-sites?utm_source=chatgpt.com) : inspiration pour les boutiques de mode.
+- [Shopify — Best Ecommerce Website Designs](https://www.shopify.com//blog/best-ecommerce-sites?utm_source=chatgpt.com) : tendances de conception e-commerce.
+- [BigCommerce — Ecommerce Website Design](https://www.bigcommerce.com/articles/ecommerce/best-ecommerce-website-design/?utm_source=chatgpt.com) : bonnes pratiques UX et commerce électronique.
+- [By Association Only — Luxury Womenswear Stores](https://www.byassociationonly.com/articles/six-standout-luxury-womenswear-stores-on-shopify?utm_source=chatgpt.com) : références de boutiques féminines haut de gamme.
+
+**Conclusion technique :** le point le plus important est de concevoir une seule plateforme avec une base de données commerciale centralisée. Le site public et l'administration ne doivent jamais fonctionner comme deux applications indépendantes avec des informations différentes. Chaque produit, commande, vente, paiement et mouvement de stock doit être enregistré dans le même système de gestion.
