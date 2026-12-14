@@ -18,10 +18,19 @@ let pgStatus: { connected: boolean; database: string; note: string } = {
 };
 
 function getPgPool(): Pool | null {
-  const connStr = process.env.DATABASE_URL;
+  const connStr =
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.STORAGE_DATABASE_URL ||
+    process.env.STORAGE_POSTGRES_URL;
   if (!connStr) return null;
   if (!pgPool) {
-    pgPool = new Pool({ connectionString: connStr, max: 5, connectionTimeoutMillis: 2500 });
+    pgPool = new Pool({
+      connectionString: connStr,
+      max: 5,
+      connectionTimeoutMillis: 4000,
+      ssl: connStr.includes('neon.tech') || connStr.includes('sslmode=require') ? { rejectUnauthorized: false } : undefined,
+    });
   }
   return pgPool;
 }
