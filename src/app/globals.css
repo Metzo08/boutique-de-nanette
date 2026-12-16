@@ -84,3 +84,23 @@ body {
     transform: translateY(-1px);
   }
 }
+
+
+/* === UI-MOTION-CRAFT (transitions.dev + React Bits + taste-skill) === */
+:root {
+  --ease-spring-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+a, button {
+  transition-timing-function: var(--ease-spring-snappy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
